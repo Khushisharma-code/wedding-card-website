@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0b0b" />
+    <meta
+      name="description"
+      content="Vikas and Riya | Our story, travel, and life."
+    />
+    <title>Vikas & Riya | Our Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Cormorant Garamond", "serif"],
+              sans: ["DM Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --ink: #f7f1e9;
+        --muted: #b9aea3;
+        --gold: #d6a75a;
+        --wine: #6d2934;
+        --night: #0c0b0b;
+        --line: rgba(255, 255, 255, 0.14);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--night);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      ::selection {
+        background: var(--gold);
+        color: var(--night);
+      }
+      .noise {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+        pointer-events: none;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.075);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 22px 80px rgba(0, 0, 0, 0.28);
+      }
+      .gold-line {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        height: 1px;
+      }
+      .hero-glow {
+        background:
+          radial-gradient(
+            circle at 50% 46%,
+            rgba(129, 58, 47, 0.42),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 82% 18%,
+            rgba(214, 167, 90, 0.16),
+            transparent 27%
+          );
+      }
+      .fade-up {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .intro-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s ease;
+      }
+      .intro-ring {
+        animation: spin 18s linear infinite;
+      }
+      .intro-pulse {
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.06);
+          opacity: 0.66;
+        }
+      }
+      .parallax-photo {
+        transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .gallery-card:hover .parallax-photo {
+        transform: scale(1.07);
+      }
+      .gallery-card:hover .gallery-caption {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .gallery-caption {
+        transform: translateY(8px);
+        opacity: 0.8;
+        transition: 0.4s ease;
+      }
+      .text-gradient {
+        background: linear-gradient(115deg, #fff8e9 20%, #d6a75a 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      @media (max-width: 640px) {
+        .gallery-caption {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="fixed inset-0 noise z-50 pointer-events-none"></div>
+
+    <div
+      id="intro"
+      class="fixed inset-0 z-[60] flex items-center justify-center overflow-hidden bg-[#0c0b0b] transition-opacity duration-700"
+    >
+      <div class="absolute inset-0 hero-glow"></div>
+      <div class="relative flex flex-col items-center px-6 text-center">
+        <div
+          class="relative mb-8 flex h-44 w-44 items-center justify-center rounded-full border border-[#d6a75a]/30 bg-black/40 shadow-[0_0_90px_rgba(214,167,90,.16)]"
+        >
+          <div
+            class="intro-ring absolute inset-[-12px] rounded-full border border-dashed border-[#d6a75a]/45"
+          ></div>
+          <img
+            src="IMG.png"
+            alt="VR monogram"
+            class="intro-pulse h-32 w-32 rounded-full object-cover"
+          />
+        </div>
+        <p
+          class="mb-3 text-[10px] font-semibold uppercase tracking-[.42em] text-[#d6a75a]"
+        >
+          A little beginning
+        </p>
+        <h1
+          class="font-display text-5xl italic leading-none text-[#f7f1e9] sm:text-6xl"
+        >
+          Vikas <span class="text-[#d6a75a]">&</span> Riya
+        </h1>
+        <p class="mt-4 text-sm text-[#b9aea3]">Our story, in golden frames.</p>
+        <video
+          id="introVideo"
+          class="absolute h-px w-px opacity-0"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+        >
+          <source src="video.mp4" type="video/mp4" />
+        </video>
+        <button
+          id="enterButton"
+          class="glass mt-9 inline-flex items-center gap-3 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[.2em] text-[#f7f1e9] transition hover:border-[#d6a75a] hover:bg-[#d6a75a]/15"
+        >
+          Enter our world <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+        <p class="mt-5 text-[10px] uppercase tracking-[.2em] text-white/35">
+          Your story starts here
+        </p>
+      </div>
+    </div>
+
+    <main>
+      <nav
+        class="fixed left-1/2 top-5 z-40 flex w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 items-center justify-between rounded-full px-4 py-3 glass sm:px-6"
+      >
+        <a href="#home" class="font-display text-xl italic text-gradient"
+          >V <span class="text-[#d6a75a]">&</span> R</a
+        >
+        <div
+          class="hidden items-center gap-7 text-[10px] font-semibold uppercase tracking-[.2em] text-white/65 md:flex"
+        >
+          <a href="#story" class="transition hover:text-[#d6a75a]">Story</a
+          ><a href="#gallery" class="transition hover:text-[#d6a75a]">Moments</a
+          ><a href="#links" class="transition hover:text-[#d6a75a]">Connect</a>
+        </div>
+        <button
+          id="soundButton"
+          aria-label="Toggle sound"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-[#d6a75a] hover:text-[#d6a75a]"
+        >
+          <i data-lucide="volume-2" class="h-4 w-4"></i>
+        </button>
+      </nav>
+
+      <section
+        id="home"
+        class="relative flex min-h-screen items-end overflow-hidden px-6 pb-16 pt-32 sm:px-12 lg:px-20"
+      >
+        <div
+          class="absolute inset-0 bg-[linear-gradient(120deg,rgba(12,11,11,.98)_15%,rgba(12,11,11,.54)_58%,rgba(12,11,11,.82)),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=85')] bg-cover bg-center"
+        ></div>
+        <div class="absolute inset-0 hero-glow"></div>
+        <div class="relative z-10 max-w-3xl fade-up">
+          <p
+            class="mb-5 text-[10px] font-semibold uppercase tracking-[.42em] text-[#d6a75a]"
+            data-editable="eyebrow"
+          >
+            Our Story / Travel / Life
+          </p>
+          <h2
+            class="font-display text-7xl font-medium leading-[.82] tracking-[-.03em] text-gradient sm:text-9xl"
+            data-editable="hero-title"
+          >
+            Vikas<br /><span class="pl-10 text-[#f7f1e9] sm:pl-24">& Riya</span>
+          </h2>
+          <div class="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
+            <p
+              class="max-w-sm text-sm leading-7 text-[#d0c5bb]"
+              data-editable="hero-copy"
+            >
+              Two curious hearts, one shared horizon. This is where we keep the
+              places, people, and small moments that made us.
+            </p>
+            <a
+              href="#story"
+              class="inline-flex w-fit items-center gap-3 text-xs font-semibold uppercase tracking-[.2em] text-[#d6a75a] transition hover:gap-5"
+              >Explore our story
+              <i data-lucide="arrow-down-right" class="h-4 w-4"></i
+            ></a>
+          </div>
+        </div>
+        <div
+          class="absolute bottom-8 right-8 hidden items-center gap-3 text-[9px] uppercase tracking-[.28em] text-white/45 lg:flex"
+        >
+          <span class="h-px w-12 bg-white/30"></span> Scroll to wander
+        </div>
+      </section>
+
+      <section
+        id="story"
+        class="relative overflow-hidden px-6 py-24 sm:px-12 lg:px-20 lg:py-36"
+      >
+        <div
+          class="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[.85fr_1.15fr]"
+        >
+          <div class="fade-up">
+            <p
+              class="mb-5 text-[10px] font-semibold uppercase tracking-[.42em] text-[#d6a75a]"
+            >
+              01 / The two of us
+            </p>
+            <h3
+              class="font-display text-5xl leading-[.92] text-[#f7f1e9] sm:text-7xl"
+            >
+              A life made<br /><em class="text-gradient">of detours.</em>
+            </h3>
+            <div class="gold-line my-8 w-28"></div>
+            <p
+              class="max-w-md text-sm leading-8 text-[#b9aea3]"
+              data-editable="story-copy"
+            >
+              We met somewhere between a long conversation and a missed train.
+              Since then, every wrong turn has felt a little more right
+              together. Our favourite days are unplanned, sun-warmed, and
+              shared.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-2" data-editable="story-tags">
+              <span
+                class="rounded-full border border-[#d6a75a]/40 px-4 py-2 text-[10px] uppercase tracking-[.18em] text-[#e5c284]"
+                >slow mornings</span
+              ><span
+                class="rounded-full border border-white/15 px-4 py-2 text-[10px] uppercase tracking-[.18em] text-[#b9aea3]"
+                >new roads</span
+              ><span
+                class="rounded-full border border-white/15 px-4 py-2 text-[10px] uppercase tracking-[.18em] text-[#b9aea3]"
+                >good food</span
+              >
+            </div>
+          </div>
+          <div class="relative mx-auto w-full max-w-lg fade-up">
+            <div
+              class="absolute -right-4 -top-4 h-full w-full rounded-[2rem] border border-[#d6a75a]/25 sm:-right-7 sm:-top-7"
+            ></div>
+            <img
+              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85"
+              alt="Couple walking together"
+              class="relative aspect-[4/5] w-full rounded-[2rem] object-cover brightness-90"
+              loading="lazy"
+            />
+            <div
+              class="glass absolute -bottom-7 -left-4 rounded-2xl px-5 py-4 sm:-left-8"
+            >
+              <p class="font-display text-3xl italic text-[#f7f1e9]">
+                Est. 2018
+              </p>
+              <p
+                class="mt-1 text-[9px] uppercase tracking-[.2em] text-[#d6a75a]"
+              >
+                and still curious
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="px-6 py-24 sm:px-12 lg:px-20 lg:py-32">
+        <div class="mx-auto max-w-6xl">
+          <div
+            class="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end fade-up"
+          >
+            <div>
+              <p
+                class="mb-4 text-[10px] font-semibold uppercase tracking-[.42em] text-[#d6a75a]"
+              >
+                02 / Field notes
+              </p>
+              <h3 class="font-display text-5xl text-[#f7f1e9] sm:text-6xl">
+                Little <em class="text-gradient">highlights.</em>
+              </h3>
+            </div>
+            <p class="max-w-xs text-sm leading-6 text-[#b9aea3]">
+              A few frames from the chapters we keep returning to.
+            </p>
+          </div>
+          <div
+            class="grid auto-rows-[220px] grid-cols-2 gap-3 sm:auto-rows-[270px] sm:gap-5 lg:grid-cols-4"
+          >
+            <button
+              class="gallery-card group relative col-span-2 row-span-2 overflow-hidden rounded-2xl text-left fade-up"
+              data-full="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=90"
+              data-caption="The day everything felt possible"
+            >
+              <img
+                class="parallax-photo absolute inset-0 h-full w-full object-cover"
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85"
+                alt="Wedding celebration"
+                loading="lazy"
+              /><span
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent"
+              ></span
+              ><span
+                class="gallery-caption absolute bottom-5 left-5 text-sm font-medium"
+                >The day everything felt possible</span
+              >
+            </button>
+            <button
+              class="gallery-card group relative overflow-hidden rounded-2xl text-left fade-up"
+              data-full="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=90"
+              data-caption="Somewhere with a view"
+            >
+              <img
+                class="parallax-photo absolute inset-0 h-full w-full object-cover"
+                src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=85"
+                alt="Mountain landscape"
+                loading="lazy"
+              /><span
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent"
+              ></span
+              ><span
+                class="gallery-caption absolute bottom-4 left-4 text-xs font-medium"
+                >Somewhere with a view</span
+              >
+            </button>
+            <button
+              class="gallery-card group relative overflow-hidden rounded-2xl text-left fade-up"
+              data-full="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1600&q=90"
+              data-caption="Sunlight and Sundays"
+            >
+              <img
+                class="parallax-photo absolute inset-0 h-full w-full object-cover"
+                src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=85"
+                alt="Friends laughing outdoors"
+                loading="lazy"
+              /><span
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent"
+              ></span
+              ><span
+                class="gallery-caption absolute bottom-4 left-4 text-xs font-medium"
+                >Sunlight and Sundays</span
+              >
+            </button>
+            <button
+              class="gallery-card group relative col-span-2 overflow-hidden rounded-2xl text-left fade-up"
+              data-full="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=90"
+              data-caption="Chasing the last light"
+            >
+              <img
+                class="parallax-photo absolute inset-0 h-full w-full object-cover"
+                src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+                alt="Golden sunset over a field"
+                loading="lazy"
+              /><span
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent"
+              ></span
+              ><span
+                class="gallery-caption absolute bottom-5 left-5 text-sm font-medium"
+                >Chasing the last light</span
+              >
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="links"
+        class="relative px-6 py-24 sm:px-12 lg:px-20 lg:py-36"
+      >
+        <div class="absolute inset-0 bg-[#6d2934]/10"></div>
+        <div class="relative mx-auto max-w-6xl">
+          <div class="grid items-center gap-12 lg:grid-cols-[1fr_.8fr]">
+            <div class="fade-up">
+              <p
+                class="mb-5 text-[10px] font-semibold uppercase tracking-[.42em] text-[#d6a75a]"
+              >
+                03 / Stay close
+              </p>
+              <h3
+                class="font-display text-5xl leading-[.94] text-[#f7f1e9] sm:text-7xl"
+              >
+                Come find us<br /><em class="text-gradient">out there.</em>
+              </h3>
+              <p
+                class="mt-7 max-w-sm text-sm leading-7 text-[#b9aea3]"
+                data-editable="connect-copy"
+              >
+                The best parts of our story are still being written. Join the
+                next chapter, send a note, or simply say hello.
+              </p>
+            </div>
+            <div class="grid gap-3 fade-up">
+              <a
+                data-editable="instagram-link"
+                href="https://instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                class="glass flex items-center justify-between rounded-2xl p-5 transition hover:-translate-y-1 hover:border-[#d6a75a]/70"
+                ><span class="flex items-center gap-4"
+                  ><i data-lucide="instagram" class="h-5 w-5 text-[#d6a75a]"></i
+                  ><span
+                    ><b class="block text-sm">Instagram</b
+                    ><small class="text-xs text-[#b9aea3]"
+                      >@VikasandRiya</small
+                    ></span
+                  ></span
+                ><i
+                  data-lucide="arrow-up-right"
+                  class="h-4 w-4 text-white/45"
+                ></i></a
+              ><a
+                href="mailto:hello@VikasandRiya.com?subject=A note for Vikas and Riya"
+                class="glass flex items-center justify-between rounded-2xl p-5 transition hover:-translate-y-1 hover:border-[#d6a75a]/70"
+                ><span class="flex items-center gap-4"
+                  ><i data-lucide="mail" class="h-5 w-5 text-[#d6a75a]"></i
+                  ><span
+                    ><b class="block text-sm">Write to us</b
+                    ><small class="text-xs text-[#b9aea3]"
+                      >hello@VikasandRiya.com</small
+                    ></span
+                  ></span
+                ><i
+                  data-lucide="arrow-up-right"
+                  class="h-4 w-4 text-white/45"
+                ></i></a
+              ><button
+                id="rsvpButton"
+                class="flex items-center justify-between rounded-2xl bg-[#d6a75a] p-5 text-left text-[#0c0b0b] transition hover:-translate-y-1 hover:bg-[#e7c27e]"
+              >
+                <span class="flex items-center gap-4"
+                  ><i data-lucide="calendar-heart" class="h-5 w-5"></i
+                  ><span
+                    ><b class="block text-sm">Save the date</b
+                    ><small class="text-xs text-black/60"
+                      >Celebrate with us</small
+                    ></span
+                  ></span
+                ><i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 px-6 py-8 sm:px-12 lg:px-20">
+      <div
+        class="mx-auto flex max-w-6xl flex-col justify-between gap-5 text-center sm:flex-row sm:items-center sm:text-left"
+      >
+        <p class="font-display text-2xl italic text-gradient">
+          Vikas <span class="text-[#d6a75a]">&</span> Riya
+        </p>
+        <p
+          class="text-[10px] uppercase tracking-[.18em] text-white/40"
+          data-editable="footer-message"
+        >
+          Made with love, laughter & a little bit of magic.
+        </p>
+        <div class="flex justify-center gap-4 text-white/50">
+          <a
+            href="#home"
+            aria-label="Back to top"
+            class="transition hover:text-[#d6a75a]"
+            ><i data-lucide="arrow-up" class="h-4 w-4"></i></a
+          ><a
+            href="https://youtube.com/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="YouTube"
+            class="transition hover:text-[#d6a75a]"
+            ><i data-lucide="youtube" class="h-4 w-4"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 p-5 backdrop-blur-md"
+    >
+      <button
+        id="closeLightbox"
+        aria-label="Close image"
+        class="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white"
+      >
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <figure class="max-w-4xl">
+        <img
+          id="lightboxImage"
+          src=""
+          alt=""
+          class="max-h-[78vh] w-auto rounded-xl object-contain"
+        />
+        <figcaption
+          id="lightboxCaption"
+          class="mt-4 text-center font-display text-2xl italic text-[#e5c284]"
+        ></figcaption>
+      </figure>
+    </div>
+
+    <script>
+      lucide.createIcons();
+      const intro = document.getElementById("intro");
+      const enterButton = document.getElementById("enterButton");
+      const introVideo = document.getElementById("introVideo");
+      let entered = false;
+      function enterSite() {
+        if (entered) return;
+        entered = true;
+        intro.classList.add("intro-hidden");
+        document.body.style.overflow = "";
+        window.scrollTo(0, 0);
+      }
+      enterButton.addEventListener("click", enterSite);
+      introVideo.addEventListener("ended", enterSite);
+      introVideo.addEventListener("error", () => {
+        setTimeout(() => {
+          if (!entered) enterButton.classList.add("intro-pulse");
+        }, 1200);
+      });
+      document.body.style.overflow = "hidden";
+
+      const observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".fade-up").forEach((item, index) => {
+        item.style.transitionDelay = `${Math.min(index * 70, 350)}ms`;
+        observer.observe(item);
+      });
+
+      const lightbox = document.getElementById("lightbox");
+      document.querySelectorAll(".gallery-card").forEach((card) =>
+        card.addEventListener("click", () => {
+          document.getElementById("lightboxImage").src = card.dataset.full;
+          document.getElementById("lightboxImage").alt = card.dataset.caption;
+          document.getElementById("lightboxCaption").textContent =
+            card.dataset.caption;
+          lightbox.classList.remove("hidden");
+          lightbox.classList.add("flex");
+        }),
+      );
+      function closeLightbox() {
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+      }
+      document
+        .getElementById("closeLightbox")
+        .addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeLightbox();
+      });
+
+      let audioContext;
+      document.getElementById("soundButton").addEventListener("click", () => {
+        audioContext ||= new AudioContext();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.frequency.value = 392;
+        oscillator.type = "sine";
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+          0.08,
+          audioContext.currentTime + 0.03,
+        );
+        gain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          audioContext.currentTime + 0.5,
+        );
+        oscillator.connect(gain).connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.5);
+      });
+      document.getElementById("rsvpButton").addEventListener("click", () => {
+        window.location.href =
+          "mailto:hello@VikasandRiya.com?subject=RSVP%20for%20Vikas%20%26%20Hema&body=Name:%0AAttending:%20Yes%20/%20No%0AMessage:";
+      });
+    </script>
+  </body>
+</html>
